@@ -106,9 +106,13 @@
         document.addEventListener("DOMContentLoaded", () => {
             const circle = document.getElementById("circle");
             const emoji = document.getElementById("emoji");
+            const endings = ["ending_0.mp3", "ending_1.mp3"];
 
             // Añadir el evento de clic al círculo
             circle.addEventListener("click", () => {
+                const ending = endings[Math.floor(Math.random() * endings.length)];
+                new Audio(ending).play();
+
                 circle.classList.add("hidden");
 
                 setTimeout(() => {
